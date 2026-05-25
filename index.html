@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>文化雷达 · CultureRadar — 为游戏项目捕捉上升期文化 IP</title>
+  <meta name="description" content="一个面向游戏联动 BD 的文化情报工作台：聚合玩家热点 IP、文旅项目、政府合作机会与抖快 B 内容平台话题。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=20260525f" />
+</head>
+<body>
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <div class="nav__inner container">
+      <a href="#" class="brand" aria-label="CultureRadar 首页">
+        <span class="brand__logo">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <path fill="currentColor" d="M16 2.7c-2.5 4.7-6.3 7.6-11.3 8.9 0 8 4.4 14 11.3 17.7 6.9-3.7 11.3-9.7 11.3-17.7C22.3 10.3 18.5 7.4 16 2.7Z"/>
+            <circle cx="16" cy="14" r="3.4" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="brand__name">CultureRadar</span>
+      </a>
+
+      <nav class="nav__links" aria-label="主导航">
+        <a href="#platforms">内容平台</a>
+        <a href="#opportunities">机会库</a>
+        <a href="#scoring">机会评估</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="btn btn--ghost" type="button">导出周报</button>
+        <button class="btn btn--primary" type="button">+ 新建机会</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <span class="eyebrow">为游戏项目而生 · 文化情报工作台</span>
+        <h1 class="hero__title">
+          捕捉<span class="accent">上升期</span>的文化热度，<br/>
+          让每一次联动都踩在风口上。
+        </h1>
+        <p class="hero__sub">
+          聚合玩家关注、文旅项目、政府规划与抖音 / 快手 / B站 / 小红书 等内容平台的实时信号，
+          为游戏 BD 与品牌团队提供可决策的合作机会清单。
+        </p>
+
+        <div class="hero__stats">
+          <div><strong>1,284</strong><span>正在追踪的文化信号</span></div>
+          <div><strong>72</strong><span>本周上升趋势</span></div>
+          <div><strong>36</strong><span>已促成的联动</span></div>
+        </div>
+
+        <div class="hero__ctas">
+          <a href="#opportunities" class="btn btn--primary">查看机会库</a>
+          <a href="#platforms" class="btn btn--ghost">内容平台雷达</a>
+        </div>
+      </div>
+
+      <aside class="hero__cards" aria-label="实时雷达">
+        <div class="hero__card">
+          <div class="hero__card-head">
+            <span class="dot"></span>
+            <span>今日 Top 热点 · 实时</span>
+            <span class="hero__card-time" id="now"></span>
+          </div>
+          <ol class="trend-list trend-list--compact" id="topList"></ol>
+        </div>
+
+        <div class="hero__card">
+          <div class="hero__card-head">
+            <span class="hero__card-ico">📈</span>
+            <span>上升趋势 Top 8</span>
+            <span class="hero__card-time">7 日斜率</span>
+          </div>
+          <ol class="trend-list trend-list--compact" id="trendList"></ol>
+        </div>
+      </aside>
+    </div>
+
+    <div class="hero__bg" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ PLATFORMS（提前到机会库之前） ============ -->
+  <section id="platforms" class="section section--soft">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="eyebrow">内容平台雷达 · <span id="rangeLabel">过去 7 天</span></span>
+          <h2>抖音 · 快手 · B站 · 小红书 文创热点</h2>
+          <p class="muted">监测新兴文化的诞生地，让项目成为「第一个吃螃蟹的人」。</p>
+        </div>
+        <div class="platform-filters">
+          <div class="chip-group range-tabs" id="rangeTabs" aria-label="时间周期">
+            <button class="chip" data-r="realtime">当日实时</button>
+            <button class="chip chip--active" data-r="d7">过去 7 天</button>
+            <button class="chip" data-r="d30">过去 1 个月</button>
+          </div>
+          <div class="chip-group platform-tabs" id="platformTabs" aria-label="平台">
+            <button class="chip chip--active" data-p="douyin">抖音</button>
+            <button class="chip" data-p="kuaishou">快手</button>
+            <button class="chip" data-p="bilibili">B站</button>
+            <button class="chip" data-p="xhs">小红书</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="platform-panel">
+        <div class="platform-board" id="platformBoard"></div>
+
+        <aside class="platform-side">
+          <h4>新兴文化雷达 <small class="muted">未来 30 天预测</small></h4>
+          <ul class="emerging" id="emergingList"></ul>
+          <div class="cta">
+            <strong>抢占「第一个」机会</strong>
+            <p>这些信号尚未被竞品发现，建议优先沟通与立项。</p>
+            <button class="btn btn--primary btn--full">导出立项简报</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OPPORTUNITIES（合并：玩家 / 文旅 / 政府） ============ -->
+  <section id="opportunities" class="section">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="eyebrow">合作机会库</span>
+          <h2>从三个视角看可联动的机会</h2>
+          <p class="muted">玩家热度、文旅项目、政府推广 —— 同一个工作台内一站式切换。</p>
+        </div>
+        <div class="chip-group view-tabs" id="viewTabs">
+          <button class="chip chip--active" data-v="player">
+            <span class="view-tab__ico">🎮</span>玩家视角
+          </button>
+          <button class="chip" data-v="travel">
+            <span class="view-tab__ico">🏞️</span>文旅视角
+          </button>
+          <button class="chip" data-v="gov">
+            <span class="view-tab__ico">🏛️</span>政府 / 高校视角
+          </button>
+        </div>
+      </div>
+
+      <!-- 视角说明条 -->
+      <div class="view-intro" id="viewIntro"></div>
+
+      <!-- 三个视角的容器（互斥显示） -->
+      <div class="view-pane" data-pane="player">
+        <div class="ip-grid" id="ipGrid"></div>
+        <div class="more-row">
+          <button class="btn btn--ghost">查看全部 128 个 IP →</button>
+        </div>
+      </div>
+
+      <div class="view-pane" data-pane="travel" hidden>
+        <div class="ip-grid" id="travelGrid"></div>
+        <div class="more-row">
+          <button class="btn btn--ghost">查看全部 86 个文旅项目 →</button>
+        </div>
+      </div>
+
+      <div class="view-pane" data-pane="gov" hidden>
+        <div class="ip-grid" id="govList"></div>
+        <div class="more-row">
+          <button class="btn btn--ghost">查看全部 28 个政府 / 高校机会 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCORING ============ -->
+  <section id="scoring" class="section section--gradient">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <span class="eyebrow">决策辅助</span>
+          <h2>机会评估面板</h2>
+          <p class="muted">从 5 个维度量化每个机会的联动价值，给出明确的 Go / Hold 建议。</p>
+        </div>
+        <div class="picker">
+          <label>评估目标：</label>
+          <select id="scoringPicker"></select>
+        </div>
+      </div>
+
+      <div class="scoring">
+        <div class="scoring__left">
+          <div class="scoring__bigscore">
+            <div class="ring" id="scoreRing">
+              <span class="ring__num" id="scoreNum">86</span>
+              <span class="ring__lbl">综合评分</span>
+            </div>
+            <div class="scoring__verdict">
+              <span class="badge badge--go">建议推进</span>
+              <p id="scoreVerdict">高热度 + 高契合，是本季度优先级最高的联动机会，建议立刻进入立项流程。</p>
+            </div>
+          </div>
+          <ul class="dim-list" id="dimList"></ul>
+        </div>
+        <div class="scoring__right">
+          <h4>风险与机会提示</h4>
+          <div class="risk-grid" id="riskGrid"></div>
+          <h4 style="margin-top:24px;">推荐玩法</h4>
+          <ul class="play-list" id="playList"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta-section">
+    <div class="container cta-section__inner">
+      <h2>把文化热度，变成你的下一次爆款联动。</h2>
+      <p>每天 8:00 自动推送当日机会简报，关键决策无需等待。</p>
+      <div class="cta-section__btns">
+        <button class="btn btn--primary btn--lg">开始追踪</button>
+        <button class="btn btn--ghost btn--lg">预约演示</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <div class="brand brand--footer">
+          <span class="brand__logo">
+            <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16 2.7c-2.5 4.7-6.3 7.6-11.3 8.9 0 8 4.4 14 11.3 17.7 6.9-3.7 11.3-9.7 11.3-17.7C22.3 10.3 18.5 7.4 16 2.7Z"/><circle cx="16" cy="14" r="3.4" fill="#fff"/></svg>
+          </span>
+          <span class="brand__name">CultureRadar</span>
+        </div>
+        <p class="muted small" style="margin-top:12px;">为游戏项目发现下一个文化爆点。</p>
+      </div>
+      <div>
+        <h5>产品</h5>
+        <a href="#platforms">内容平台</a>
+        <a href="#opportunities">机会库</a>
+        <a href="#scoring">机会评估</a>
+      </div>
+      <div>
+        <h5>资源</h5>
+        <a href="#">案例库</a>
+        <a href="#">行业洞察</a>
+        <a href="#">API 文档</a>
+      </div>
+      <div>
+        <h5>合作</h5>
+        <a href="#">商务合作</a>
+        <a href="#">政府接洽</a>
+        <a href="#">媒体咨询</a>
+      </div>
+    </div>
+    <div class="footer__bottom container">
+      <span>© 2026 CultureRadar · 内部工具，数据仅供项目决策参考</span>
+      <span>v1.0 · Demo</span>
+    </div>
+  </footer>
+
+  <script src="./data.js?v=20260525f"></script>
+  <script src="./app.js?v=20260525f"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!--
+  归档：文化雷达总览（KPI + 机会四象限）
+  从主页移除，未来如需再次启用：
+  - 将本文件 <section> 块复制回 index.html 的 #platforms 之后
+  - 在 styles.css 中相关样式（.kpi-grid / .radar-grid / .quadrant 等）已保留
+  - 在 app.js 中 renderQuadrant() 已保留，会在元素存在时自动渲染
+-->
+<section id="radar" class="section">
+  <div class="container">
+    <div class="section__head">
+      <div>
+        <span class="eyebrow">Dashboard</span>
+        <h2>文化雷达 · 总览</h2>
+        <p class="muted">从四个来源汇总的文化机会信号，按热度与契合度自动排序。</p>
+      </div>
+      <div class="chip-group" role="tablist">
+        <button class="chip chip--active">7 天</button>
+        <button class="chip">30 天</button>
+        <button class="chip">季度</button>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <article class="kpi">
+        <span class="kpi__icon kpi__icon--coral">🔥</span>
+        <div>
+          <div class="kpi__num">128 <small class="up">+24%</small></div>
+          <div class="kpi__label">玩家热点 IP</div>
+        </div>
+      </article>
+      <article class="kpi">
+        <span class="kpi__icon kpi__icon--teal">🏞️</span>
+        <div>
+          <div class="kpi__num">86 <small class="up">+11%</small></div>
+          <div class="kpi__label">可合作文旅项目</div>
+        </div>
+      </article>
+      <article class="kpi">
+        <span class="kpi__icon kpi__icon--indigo">🏛️</span>
+        <div>
+          <div class="kpi__num">19 <small class="up">+5</small></div>
+          <div class="kpi__label">政府推广窗口</div>
+        </div>
+      </article>
+      <article class="kpi">
+        <span class="kpi__icon kpi__icon--amber">📱</span>
+        <div>
+          <div class="kpi__num">412 <small class="up">+38%</small></div>
+          <div class="kpi__label">平台话题信号</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="radar-grid">
+      <div class="card card--quadrant">
+        <div class="card__head">
+          <h3>机会四象限</h3>
+          <span class="muted small">热度 × 契合度</span>
+        </div>
+        <div class="quadrant" id="quadrant">
+          <div class="quadrant__axis-y">高契合度 ↑</div>
+          <div class="quadrant__axis-x">高热度 →</div>
+          <div class="quadrant__label tl">深耕区</div>
+          <div class="quadrant__label tr">必抢区</div>
+          <div class="quadrant__label bl">观察区</div>
+          <div class="quadrant__label br">借势区</div>
+          <div class="quadrant__cross-h"></div>
+          <div class="quadrant__cross-v"></div>
+        </div>
+        <div class="legend">
+          <span><i style="background:#FF5A5F"></i>玩家 IP</span>
+          <span><i style="background:#00A699"></i>文旅</span>
+          <span><i style="background:#484848"></i>政府</span>
+          <span><i style="background:#FC642D"></i>平台话题</span>
+        </div>
+      </div>
+
+      <div class="card card--trend">
+        <div class="card__head">
+          <h3>上升趋势 Top 8</h3>
+          <span class="muted small">7 日热度斜率</span>
+        </div>
+        <ol class="trend-list" id="trendList"></ol>
+      </div>
+    </div>
+  </div>
+</section>

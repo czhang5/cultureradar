@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs / temp
+*.log
+*.tmp
+.tmp/
+node_modules/
+
+# OS junk
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Local previews / 构建产物（暂未引入构建，预留）
+dist/
+build/
+
+# 不忽略 CodeBuddy 工作区数据（项目重要状态）
+# .codebuddy/        ← 故意不忽略
